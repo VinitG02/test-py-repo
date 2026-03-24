@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}BazaarX — India's Modern Marketplace{% endblock %}
+
+{% block content %}
+
+<!-- HERO CAROUSEL -->
+<section class="hero-section">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4500">
+    <div class="carousel-indicators">
+      {% for banner in banners %}
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active"{% endif %}></button>
+      {% endfor %}
+    </div>
+    <div class="carousel-inner">
+      {% for banner in banners %}
+      <div class="carousel-item {% if forloop.first %}active{% endif %}">
+        <div class="hero-slide" style="background: {{ banner.bg }};">
+          <!-- Background decoration -->
+          <div style="position:absolute;right:0;top:0;bottom:0;width:50%;opacity:0.07;background: radial-gradient(circle at 70% 50%, {{ banner.accent }} 0%, transparent 70%);"></div>
+          <div style="position:absolute;right:80px;top:50%;transform:translateY(-50%);width:340px;height:340px;border-radius:50%;border:1px solid {{ banner.accent }}22;display:none;" class="d-lg-block"></div>
+          <div style="position:absolute;right:50px;top:50%;transform:translateY(-50%);width:420px;height:420px;border-radius:50%;border:1px solid {{ banner.accent }}11;display:none;" class="d-lg-block"></div>
+
+          <div class="container-fluid px-4 px-lg-5">
+            <div class="hero-content" style="max-width:580px;">
+              <span class="hero-eyebrow" style="color:{{ banner.accent }};border-color:{{ banner.accent }}44;">
+                🔥 Limited Time Offer
+              </span>
+              <h1 class="hero-title">{{ banner.title }}</h1>
+              <p class="hero-subtitle">{{ banner.subtitle }}</p>
+              <div class="d-flex gap-3 flex-wrap">
+                <a href="{% url 'shop' %}" class="hero-cta" style="background:{{ banner.accent }};color:#000;">
+                  {{ banner.btn }} <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="{% url 'register' %}" class="hero-cta" style="background:transparent;border:1px solid rgba(255,255,255,0.25);">
+                  Sell Now <i class="bi bi-plus-circle"></i>
+                </a>
+              </div>
+              <div class="d-flex gap-4 mt-4">
+                <div>
+                  <div style="font-size:20px;font-weight:800;color:{{ banner.accent }};font-family:'Syne',sans-serif;">2M+</div>
+                  <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Products</div>
+                </div>
+                <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
+                <div>
+                  <div style="font-size:20px;font-weight:800;color:{{ banner.accent }};font-family:'Syne',sans-serif;">500K+</div>
+                  <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Sellers</div>
+                </div>
+                <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
+                <div>
+                  <div style="font-size:20px;font-weight:800;color:{{ banner.accent }};font-family:'Syne',sans-serif;">70%</div>
+                  <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Max Savings</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"
+      style="width:44px;height:44px;background:rgba(255,255,255,0.1);border-radius:50%;top:50%;transform:translateY(-50%);left:20px;backdrop-filter:blur(10px);">
+      <i class="bi bi-chevron-left" style="font-size:16px;color:white;"></i>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"
+      style="width:44px;height:44px;background:rgba(255,255,255,0.1);border-radius:50%;top:50%;transform:translateY(-50%);right:20px;backdrop-filter:blur(10px);">
+      <i class="bi bi-chevron-right" style="font-size:16px;color:white;"></i>
+    </button>
+  </div>
+</section>
+
+<!-- CATEGORY STRIP -->
+<div class="category-strip">
+  <div class="container-fluid px-4">
+    <a href="{% url 'shop' %}" class="cat-pill active"><i class="bi bi-grid"></i> All</a>
+    {% for cat in categories %}
+    <a href="{% url 'shop' %}?category={{ cat.slug }}" class="cat-pill">
+      <i class="bi {{ cat.icon }}"></i> {{ cat.name }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container-fluid px-4 mt-5">
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="row g-0">
+      <div class="col-6 col-md-3 stat-item" style="border-right:1px solid var(--border);">
+        <div class="stat-number">2M+</div>
+        <div class="stat-label">Listed Products</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item" style="border-right:1px solid var(--border);">
+        <div class="stat-number">500K+</div>
+        <div class="stat-label">Happy Sellers</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item" style="border-right:1px solid var(--border);">
+        <div class="stat-number">₹50Cr+</div>
+        <div class="stat-label">GMV Processed</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number">4.8★</div>
+        <div class="stat-label">Avg. Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  {% if featured_products %}
+  <section class="mb-5">
+    <div class="section-header">
+      <h2 class="section-title">⭐ <span>Featured</span> Picks</h2>
+      <a href="{% url 'shop' %}" class="see-all-btn">See all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      {% for product in featured_products %}
+      <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+        <div class="product-card" onclick="window.location='{% url 'product_detail' product.pk %}'">
+          <div class="product-img-wrap">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+            {% if product.discount_percent > 0 %}
+            <div class="product-badge sale">-{{ product.discount_percent }}%</div>
+            {% else %}
+            <div class="product-badge">Featured</div>
+            {% endif %}
+          </div>
+          <div class="product-info">
+            <div class="product-category">{{ product.category.name }}</div>
+            <div class="product-name">{{ product.name }}</div>
+            <div class="product-price-row">
+              <span class="product-price">₹{{ product.price }}</span>
+              {% if product.original_price %}
+              <span class="product-original-price">₹{{ product.original_price }}</span>
+              {% if product.discount_percent > 0 %}
+              <span class="product-discount">{{ product.discount_percent }}% off</span>
+              {% endif %}
+              {% endif %}
+            </div>
+            <a href="{% url 'add_to_cart' product.pk %}" class="add-cart-btn" onclick="event.stopPropagation();">
+              <i class="bi bi-bag-plus"></i> <span class="btn-text">Add to Cart</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- PROMO BANNERS ROW -->
+  <div class="row g-3 mb-5">
+    <div class="col-md-4">
+      <div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid var(--border);border-radius:14px;padding:28px;height:160px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">
+        <div style="position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;background:radial-gradient(circle,#00d4ff22,transparent);border-radius:50%;"></div>
+        <div>
+          <div style="font-size:11px;color:#00d4ff;text-transform:uppercase;letter-spacing:2px;font-weight:600;">Electronics</div>
+          <div style="font-size:20px;font-weight:800;color:white;font-family:'Syne',sans-serif;margin-top:6px;">Up to 60% Off<br>Gadgets & Tech</div>
+        </div>
+        <a href="{% url 'shop' %}?category=electronics" style="color:#00d4ff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">Shop Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div style="background:linear-gradient(135deg,#1a0a0a,#2d0a1a);border:1px solid var(--border);border-radius:14px;padding:28px;height:160px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">
+        <div style="position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;background:radial-gradient(circle,#e9456022,transparent);border-radius:50%;"></div>
+        <div>
+          <div style="font-size:11px;color:#e94560;text-transform:uppercase;letter-spacing:2px;font-weight:600;">Fashion</div>
+          <div style="font-size:20px;font-weight:800;color:white;font-family:'Syne',sans-serif;margin-top:6px;">New Season<br>Styles Arrived</div>
+        </div>
+        <a href="{% url 'shop' %}?category=fashion" style="color:#e94560;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">Shop Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div style="background:linear-gradient(135deg,#0a1a0a,#0d2d1b);border:1px solid var(--border);border-radius:14px;padding:28px;height:160px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">
+        <div style="position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;background:radial-gradient(circle,#22c55e22,transparent);border-radius:50%;"></div>
+        <div>
+          <div style="font-size:11px;color:#22c55e;text-transform:uppercase;letter-spacing:2px;font-weight:600;">Home & Living</div>
+          <div style="font-size:20px;font-weight:800;color:white;font-family:'Syne',sans-serif;margin-top:6px;">Transform Your<br>Living Space</div>
+        </div>
+        <a href="{% url 'shop' %}?category=home" style="color:#22c55e;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">Shop Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LATEST PRODUCTS -->
+  {% if latest_products %}
+  <section class="mb-5">
+    <div class="section-header">
+      <h2 class="section-title">🆕 <span>Latest</span> Arrivals</h2>
+      <a href="{% url 'shop' %}?sort=newest" class="see-all-btn">See all <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+      {% for product in latest_products %}
+      <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+        <div class="product-card" onclick="window.location='{% url 'product_detail' product.pk %}'">
+          <div class="product-img-wrap">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+            <div class="product-badge">New</div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">{{ product.category.name }}</div>
+            <div class="product-name">{{ product.name }}</div>
+            <div class="product-price-row">
+              <span class="product-price">₹{{ product.price }}</span>
+              {% if product.original_price %}
+              <span class="product-original-price">₹{{ product.original_price }}</span>
+              {% endif %}
+            </div>
+            <a href="{% url 'add_to_cart' product.pk %}" class="add-cart-btn" onclick="event.stopPropagation();">
+              <i class="bi bi-bag-plus"></i> <span class="btn-text">Add to Cart</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- SELL BANNER -->
+  <div style="background:linear-gradient(135deg,#ff6b35,#e85520);border-radius:20px;padding:48px;margin-bottom:60px;position:relative;overflow:hidden;">
+    <div style="position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+    <div style="position:absolute;right:60px;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <div style="font-size:11px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:10px;">For Sellers</div>
+        <h2 style="font-size:32px;font-weight:800;color:white;font-family:'Syne',sans-serif;margin-bottom:12px;">Start Selling Today — It's Free!</h2>
+        <p style="color:rgba(255,255,255,0.8);margin-bottom:0;">Reach millions of buyers across India. List your products in minutes and start earning.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-4 mt-md-0">
+        <a href="{% url 'register' %}" style="background:white;color:#ff6b35;border-radius:10px;padding:14px 32px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:all 0.2s;">
+          <i class="bi bi-shop"></i> Create Free Account
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

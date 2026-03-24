@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout — BazaarX{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+const orderData = {
+  key: "{{ razorpay_key }}",
+  amount: {{ total|floatformat:0 }}00,
+  order_id: "{{ razorpay_order.id }}",
+  name: "{{ user.get_full_name|default:user.username }}",
+  email: "{{ user.email }}",
+};
+
+function initiatePayment() {
+  const address = document.getElementById('address').value.trim();
+  if (!address) {
+    alert('Please enter your shipping address.');
+    document.getElementById('address').focus();
+    return;
+  }
+  document.getElementById('address_hidden').value = address;
+  handleRazorpayPayment(orderData);
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container-fluid px-4">
+    <h1><i class="bi bi-credit-card me-2" style="color:var(--primary);"></i>Checkout</h1>
+  </div>
+</div>
+
+<div class="checkout-page">
+  <div class="container-fluid px-4">
+    <div class="row g-4">
+
+      <!-- Checkout Form -->
+      <div class="col-lg-7">
+        <div class="checkout-card">
+          <h5><i class="bi bi-person me-2" style="color:var(--primary);"></i>Contact Information</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-control" value="{{ user.first_name }}" readonly style="opacity:0.7;">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-control" value="{{ user.last_name }}" readonly style="opacity:0.7;">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Username</label>
+              <input type="text" class="form-control" value="{{ user.username }}" readonly style="opacity:0.7;">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" value="{{ user.email }}" readonly style="opacity:0.7;">
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-card mt-4">
+          <h5><i class="bi bi-geo-alt me-2" style="color:var(--primary);"></i>Shipping Address</h5>
+          <div class="mb-3">
+            <label class="form-label">Full Address *</label>
+            <textarea id="address" class="form-control" rows="3" placeholder="House/Flat No., Street, Area, City, State, PIN Code" required></textarea>
+          </div>
+        </div>
+
+        <div class="checkout-card mt-4">
+          <h5><i class="bi bi-credit-card me-2" style="color:var(--primary);"></i>Payment Method</h5>
+          <div style="background:var(--bg-card2);border:1px solid var(--primary)33;border-radius:10px;padding:16px;display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-credit-card-2-front-fill" style="color:white;font-size:18px;"></i>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:white;">Razorpay</div>
+              <div style="font-size:12px;color:var(--text-muted);">UPI, Cards, Netbanking, Wallets</div>
+            </div>
+            <div style="margin-left:auto;">
+              <div style="width:18px;height:18px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;">
+                <i class="bi bi-check" style="color:white;font-size:12px;font-weight:800;"></i>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="padding:4px 10px;background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text-muted);">Visa</span>
+            <span style="padding:4px 10px;background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text-muted);">Mastercard</span>
+            <span style="padding:4px 10px;background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text-muted);">UPI</span>
+            <span style="padding:4px 10px;background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text-muted);">Paytm</span>
+            <span style="padding:4px 10px;background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text-muted);">GPay</span>
+            <span style="padding:4px 10px;background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text-muted);">PhonePe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="col-lg-5">
+        <div class="cart-summary">
+          <h5 style="font-size:18px;font-weight:700;color:white;margin-bottom:20px;">
+            <i class="bi bi-receipt me-2" style="color:var(--primary);"></i>Order Summary
+          </h5>
+
+          {% for item in cart_items %}
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+            <div style="position:relative;">
+              <img src="{{ item.product.image_url }}" alt="" style="width:50px;height:50px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">
+              <span style="position:absolute;top:-6px;right:-6px;background:var(--primary);color:white;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700;">{{ item.quantity }}</span>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;color:white;">{{ item.product.name|truncatechars:30 }}</div>
+              <div style="font-size:11px;color:var(--text-muted);">₹{{ item.product.price }} × {{ item.quantity }}</div>
+            </div>
+            <div style="font-size:14px;font-weight:700;color:white;">₹{{ item.subtotal }}</div>
+          </div>
+          {% endfor %}
+
+          <div class="cart-summary-row mt-2">
+            <span>Subtotal</span>
+            <span>₹{{ total }}</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>Delivery</span>
+            <span style="color:var(--success);">{% if total >= 499 %}FREE{% else %}₹49{% endif %}</span>
+          </div>
+          <div class="cart-summary-row total">
+            <span>Total</span>
+            <span style="color:var(--primary);font-size:22px;">₹{{ total }}</span>
+          </div>
+
+          <!-- Hidden payment form -->
+          <form id="payment-form" method="POST" action="{% url 'payment_success' %}">
+            {% csrf_token %}
+            <input type="hidden" id="payment_id" name="razorpay_payment_id">
+            <input type="hidden" id="order_id" name="razorpay_order_id">
+            <input type="hidden" id="address_hidden" name="address">
+          </form>
+
+          <button onclick="initiatePayment()" class="btn-primary-custom mt-4" style="font-size:16px;padding:14px;">
+            <i class="bi bi-lightning-fill"></i> Pay ₹{{ total }} Now
+          </button>
+
+          <div class="mt-3 text-center">
+            <div style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;justify-content:center;gap:6px;">
+              <i class="bi bi-shield-check" style="color:var(--success);"></i>
+              100% Secure · SSL Encrypted · Powered by Razorpay
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

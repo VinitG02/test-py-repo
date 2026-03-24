@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us — BazaarX{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container-fluid px-4"><h1>Contact Us</h1></div>
+</div>
+<div class="container-fluid px-4" style="max-width:700px;padding-bottom:60px;">
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:40px;">
+    <h3 style="color:white;margin-bottom:24px;">Get in Touch</h3>
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center;">
+          <i class="bi bi-telephone-fill" style="color:var(--primary);font-size:24px;"></i>
+          <div style="font-size:13px;color:white;font-weight:600;margin-top:8px;">+91 98765 43210</div>
+          <div style="font-size:11px;color:var(--text-muted);">Mon-Sat 9AM-6PM</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center;">
+          <i class="bi bi-envelope-fill" style="color:var(--accent);font-size:24px;"></i>
+          <div style="font-size:13px;color:white;font-weight:600;margin-top:8px;">support@bazaarx.in</div>
+          <div style="font-size:11px;color:var(--text-muted);">24/7 email support</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center;">
+          <i class="bi bi-geo-alt-fill" style="color:#22c55e;font-size:24px;"></i>
+          <div style="font-size:13px;color:white;font-weight:600;margin-top:8px;">Mumbai, India</div>
+          <div style="font-size:11px;color:var(--text-muted);">HQ Location</div>
+        </div>
+      </div>
+    </div>
+    <div class="mb-3"><label class="form-label">Name</label><input type="text" class="form-control" placeholder="Your name"></div>
+    <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" placeholder="Your email"></div>
+    <div class="mb-3"><label class="form-label">Message</label><textarea class="form-control" rows="4" placeholder="How can we help?"></textarea></div>
+    <button class="btn-primary-custom"><i class="bi bi-send"></i> Send Message</button>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}My Listings — BazaarX{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container-fluid px-4">
+    <h1><i class="bi bi-shop me-2" style="color:var(--primary);"></i>My Listings</h1>
+  </div>
+</div>
+<div class="container-fluid px-4" style="padding-bottom:60px;">
+  <div style="text-align:center;padding:80px 0;">
+    <div style="font-size:60px;margin-bottom:16px;">🏪</div>
+    <h3 style="color:white;font-size:22px;">Start Selling on BazaarX</h3>
+    <p style="color:var(--text-muted);max-width:400px;margin:0 auto 28px;">List your items and reach millions of buyers across India. Use the Admin panel to add your products.</p>
+    <a href="/admin/store/product/add/" class="btn-primary-custom" style="width:auto;display:inline-flex;">
+      <i class="bi bi-plus-circle"></i> Add Product (Admin)
+    </a>
+  </div>
+</div>
+{% endblock %}
